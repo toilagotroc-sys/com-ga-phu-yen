@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cơm Gà Phú Yên — Hương Vị Cơm Gà Xứ Nẫu tại Pleiku</title>
+  <meta
+    name="description"
+    content="Cơm Gà Phú Yên - 238 Phạm Văn Đồng, Tp. Pleiku, Gia Lai. Cơm dẻo nấu nước luộc gà ta thả vườn, nước mắm tỏi ớt chuẩn vị Xứ Nẫu. Mở cửa 9h - 22h."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#trang-chu" class="brand" aria-label="Trang chủ Cơm Gà Phú Yên">
+        <span class="brand-badge" aria-hidden="true">🍗</span>
+        <span class="brand-text">
+          <strong>Cơm Gà Phú Yên</strong>
+          <small>Chuẩn vị Xứ Nẫu • Pleiku</small>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Điều hướng chính">
+        <a href="#trang-chu">Trang chủ</a>
+        <a href="#thuc-don">Thực đơn</a>
+        <a href="#cau-chuyen">Câu chuyện</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-order-header" id="openCartBtn" aria-label="Mở giỏ hàng đặt món">
+          <span>Đặt món</span>
+          <span class="cart-count" id="headerCartCount">0</span>
+        </button>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggleBtn"
+          aria-label="Mở menu điều hướng"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-mobile" id="mobileNav" aria-label="Menu di động" hidden>
+      <a href="#trang-chu" class="mobile-link">Trang chủ</a>
+      <a href="#thuc-don" class="mobile-link">Thực đơn</a>
+      <a href="#cau-chuyen" class="mobile-link">Câu chuyện</a>
+      <a href="#lien-he" class="mobile-link">Liên hệ</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero" id="trang-chu">
+      <div class="hero-bg">
+        <img src="images/hero-com-ga.jpg" alt="Đĩa cơm gà Phú Yên đầy đủ canh và nước mắm tỏi ớt" />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <span class="hero-tag">238 Phạm Văn Đồng • Tp. Pleiku • 9h – 22h</span>
+        <h1>Hương Vị Cơm Gà Xứ Nẫu</h1>
+        <p class="hero-subtitle">
+          Hạt cơm vàng óng nấu từ nước luộc gà ta thả vườn, ăn kèm thịt gà dai ngọt,
+          rau răm, đồ chua và chén nước mắm tỏi ớt giã tay đậm đà khó quên.
+        </p>
+        <div class="hero-cta">
+          <a href="#thuc-don" class="btn btn-primary">Xem Thực Đơn</a>
+          <a href="tel:0914115170" class="btn btn-outline-light">Gọi ngay: 0914 115 170</a>
+        </div>
+        <div class="hero-perks">
+          <span>✓ Gà ta thả vườn mỗi ngày</span>
+          <span>✓ Miễn phí khăn lạnh &amp; trà đá</span>
+          <span>✓ Giao nhanh nội thành Pleiku</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thực đơn -->
+    <section class="section menu-section" id="thuc-don">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Món ngon tại quán</span>
+          <h2>Thực Đơn Cơm Gà Phú Yên</h2>
+          <p class="section-desc">
+            Chọn kích cỡ <strong>Nhỏ (40.000đ)</strong> hoặc <strong>Lớn (55.000đ)</strong>,
+            thêm vào giỏ để tự động tạo tin nhắn đặt món gửi qua Zalo.
+          </p>
+        </div>
+
+        <div class="menu-filters" role="tablist" aria-label="Lọc danh mục thực đơn">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Tất cả</button>
+          <button type="button" class="filter-btn" data-filter="xe" role="tab" aria-selected="false">Cơm gà xé</button>
+          <button type="button" class="filter-btn" data-filter="luoc" role="tab" aria-selected="false">Cơm gà luộc</button>
+          <button type="button" class="filter-btn" data-filter="chien" role="tab" aria-selected="false">Cơm gà chiên</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+
+        <div class="menu-note">
+          <span aria-hidden="true">🧊</span>
+          <span><strong>Ưu đãi tại quán:</strong> Phục vụ miễn phí khăn lạnh &amp; trà đá cho mọi phần cơm.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Câu chuyện quán -->
+    <section class="section story-section" id="cau-chuyen">
+      <div class="container story-grid">
+        <div class="story-content">
+          <span class="section-eyebrow">Gìn giữ hương vị truyền thống</span>
+          <h2>Câu Chuyện Cơm Gà Xứ Nẫu</h2>
+          <p class="story-lead">
+            Mỗi đĩa cơm gà tại quán là sự chắt chiu từ nguyên liệu quê nhà, giữ đúng cách nấu truyền thống của người Phú Yên giữa lòng phố núi Pleiku.
+          </p>
+
+          <ul class="story-pillars">
+            <li>
+              <span class="pillar-icon" aria-hidden="true">🍚</span>
+              <div>
+                <h3>Cơm nấu nước luộc gà &amp; nghệ tươi</h3>
+                <p>Gạo dẻo thơm được vo sạch, đảo nhẹ cùng tỏi phi rồi nấu bằng chính nước luộc gà ngọt thanh và chút nghệ tươi cho hạt cơm tơi, béo nhẹ mà không ngán.</p>
+              </div>
+            </li>
+            <li>
+              <span class="pillar-icon" aria-hidden="true">🐓</span>
+              <div>
+                <h3>Gà ta thả vườn thịt săn chắc</h3>
+                <p>Chọn gà ta thả vườn tươi mỗi sáng, luộc vừa chín tới để da vàng giòn tự nhiên, thớ thịt ngọt mềm — làm gà xé, gà chặt hay chiên giòn đều đậm vị.</p>
+              </div>
+            </li>
+            <li>
+              <span class="pillar-icon" aria-hidden="true">🌶️</span>
+              <div>
+                <h3>Nước mắm tỏi ớt Phú Yên</h3>
+                <p>Linh hồn của đĩa cơm gà: tỏi Lý Sơn, ớt xiêm giã tay quyện cùng nước mắm nhĩ nguyên chất, ăn kèm hành tím ngâm chua ngọt và rau răm tươi.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="story-gallery">
+          <figure class="story-photo story-photo-main">
+            <img src="images/story-ga-tha-vuon.jpg" alt="Đàn gà ta thả vườn cung cấp nguyên liệu cho quán" loading="lazy" />
+            <figcaption>Nguồn gà ta thả vườn săn chắc, tươi ngon mỗi ngày</figcaption>
+          </figure>
+          <figure class="story-photo story-photo-sub">
+            <img src="images/story-dan-ga-luoc.jpg" alt="Dàn gà luộc vàng ươm tại quán Cơm Gà Phú Yên" loading="lazy" />
+            <figcaption>Gà luộc vàng ươm chuẩn vị</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Liên hệ & Bản đồ -->
+    <section class="section contact-section" id="lien-he">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <span class="section-eyebrow">Ghé quán hoặc đặt giao tận nơi</span>
+          <h2>Liên Hệ Quán Cơm Gà Phú Yên</h2>
+
+          <dl class="contact-list">
+            <div>
+              <dt>Địa chỉ</dt>
+              <dd>238 Phạm Văn Đồng, Tp. Pleiku, Gia Lai</dd>
+            </div>
+            <div>
+              <dt>Giờ mở cửa</dt>
+              <dd>09:00 – 22:00 (Tất cả các ngày trong tuần)</dd>
+            </div>
+            <div>
+              <dt>Điện thoại / Zalo</dt>
+              <dd><a href="tel:0914115170" class="phone-link">0914 115 170</a></dd>
+            </div>
+          </dl>
+
+          <div class="contact-actions">
+            <a href="tel:0914115170" class="btn btn-primary">📞 Gọi điện: 0914 115 170</a>
+            <a href="https://zalo.me/0914115170" target="_blank" rel="noopener noreferrer" class="btn btn-zalo">💬 Nhắn Zalo đặt món</a>
+          </div>
+        </div>
+
+        <div class="map-wrap">
+          <iframe
+            title="Bản đồ chỉ đường Cơm Gà Phú Yên - 238 Phạm Văn Đồng, Tp. Pleiku, Gia Lai"
+            src="https://maps.google.com/maps?q=238%20Ph%E1%BA%A1m%20V%C4%83n%20%C4%90%E1%BB%93ng,%20Tp.%20Pleiku,%20Gia%20Lai&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Cơm Gà Phú Yên</strong>
+        <p>238 Phạm Văn Đồng, Tp. Pleiku, Gia Lai • Mở cửa 9h – 22h</p>
+      </div>
+      <div class="footer-links">
+        <a href="tel:0914115170">0914 115 170</a>
+        <span>•</span>
+        <a href="https://zalo.me/0914115170" target="_blank" rel="noopener noreferrer">Zalo</a>
+        <span>•</span>
+        <a href="#top">Lên đầu trang ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Thanh giỏ hàng nổi trên Mobile -->
+  <button type="button" class="floating-cart-bar" id="floatingCartBar" hidden>
+    <span>🛒 Giỏ hàng (<strong id="floatingCartCount">0</strong> món)</span>
+    <span class="floating-cart-total" id="floatingCartTotal">0đ</span>
+  </button>
+
+  <!-- Ngăn kéo Giỏ hàng tạm -->
+  <div class="cart-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+    <div class="cart-header">
+      <h2 id="cartTitle">Đơn Hàng Tạm</h2>
+      <button type="button" class="cart-close" id="closeCartBtn" aria-label="Đóng giỏ hàng">&times;</button>
+    </div>
+
+    <div class="cart-body" id="cartBody">
+      <div class="cart-empty" id="cartEmpty">
+        <p>Chưa có món nào trong giỏ.</p>
+        <p>Hãy chọn món cơm gà yêu thích từ thực đơn nhé!</p>
+      </div>
+      <ul class="cart-items" id="cartItems"></ul>
+    </div>
+
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-note-group">
+        <label for="orderNote">Ghi chú / Địa chỉ giao hàng (không bắt buộc):</label>
+        <textarea
+          id="orderNote"
+          rows="2"
+          placeholder="Ví dụ: Ít hành, thêm ớt, giao tới..."
+        ></textarea>
+      </div>
+
+      <div class="cart-summary-row">
+        <span>Tạm tính:</span>
+        <strong id="cartTotal">0đ</strong>
+      </div>
+
+      <div class="order-preview-box">
+        <div class="preview-label">Nội dung tin nhắn đặt món:</div>
+        <pre id="orderMessagePreview" class="order-preview-text"></pre>
+      </div>
+
+      <div class="cart-actions">
+        <button type="button" class="btn btn-primary" id="copyOrderBtn">📋 Copy tin nhắn</button>
+        <a
+          href="https://zalo.me/0914115170"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-zalo"
+          id="zaloOrderBtn"
+        >💬 Nhắn Zalo ngay</a>
+      </div>
+      <button type="button" class="btn-clear-cart" id="clearCartBtn">Xóa tất cả món</button>
+    </div>
+  </aside>
+
+  <!-- Toast thông báo -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
