@@ -8,6 +8,30 @@
     name="description"
     content="Cơm Gà Phú Yên - 238 Phạm Văn Đồng, Tp. Pleiku, Gia Lai. Cơm dẻo nấu nước luộc gà ta thả vườn, nước mắm tỏi ớt chuẩn vị Xứ Nẫu. Mở cửa 9h - 22h."
   />
+  <meta property="og:title" content="Cơm Gà Phú Yên — Hương Vị Cơm Gà Xứ Nẫu tại Pleiku" />
+  <meta
+    property="og:description"
+    content="Cơm Gà Phú Yên - 238 Phạm Văn Đồng, Tp. Pleiku, Gia Lai. Cơm dẻo nấu nước luộc gà ta thả vườn, nước mắm tỏi ớt chuẩn vị Xứ Nẫu. Mở cửa 9h - 22h."
+  />
+  <meta property="og:image" content="images/hero-com-ga.jpg" />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Cơm Gà Phú Yên",
+    "image": "images/hero-com-ga.jpg",
+    "telephone": "0914115170",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "238 Phạm Văn Đồng",
+      "addressLocality": "Pleiku",
+      "addressRegion": "Gia Lai",
+      "addressCountry": "VN"
+    },
+    "openingHours": "Mo-Su 09:00-22:00"
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -69,21 +93,23 @@
         <div class="hero-overlay"></div>
       </div>
 
-      <div class="container hero-content">
-        <span class="hero-tag">238 Phạm Văn Đồng • Tp. Pleiku • 9h – 22h</span>
-        <h1>Hương Vị Cơm Gà Xứ Nẫu</h1>
-        <p class="hero-subtitle">
-          Hạt cơm vàng óng nấu từ nước luộc gà ta thả vườn, ăn kèm thịt gà dai ngọt,
-          rau răm, đồ chua và chén nước mắm tỏi ớt giã tay đậm đà khó quên.
-        </p>
-        <div class="hero-cta">
-          <a href="#thuc-don" class="btn btn-primary">Xem Thực Đơn</a>
-          <a href="tel:0914115170" class="btn btn-outline-light">Gọi ngay: 0914 115 170</a>
-        </div>
-        <div class="hero-perks">
-          <span>✓ Gà ta thả vườn mỗi ngày</span>
-          <span>✓ Miễn phí khăn lạnh &amp; trà đá</span>
-          <span>✓ Giao nhanh nội thành Pleiku</span>
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-tag">238 Phạm Văn Đồng • Tp. Pleiku • 9h – 22h</span>
+          <h1>Hương Vị Cơm Gà Xứ Nẫu</h1>
+          <p class="hero-subtitle">
+            Hạt cơm vàng óng nấu từ nước luộc gà ta thả vườn, ăn kèm thịt gà dai ngọt,
+            rau răm, đồ chua và chén nước mắm tỏi ớt giã tay đậm đà khó quên.
+          </p>
+          <div class="hero-cta">
+            <a href="#thuc-don" class="btn btn-primary">Xem Thực Đơn</a>
+            <a href="tel:0914115170" class="btn btn-outline-light">Gọi ngay: 0914 115 170</a>
+          </div>
+          <div class="hero-perks">
+            <span>✓ Gà ta thả vườn mỗi ngày</span>
+            <span>✓ Miễn phí khăn lạnh &amp; trà đá</span>
+            <span>✓ Giao nhanh nội thành Pleiku</span>
+          </div>
         </div>
       </div>
     </section>
@@ -100,11 +126,11 @@
           </p>
         </div>
 
-        <div class="menu-filters" role="tablist" aria-label="Lọc danh mục thực đơn">
-          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Tất cả</button>
-          <button type="button" class="filter-btn" data-filter="xe" role="tab" aria-selected="false">Cơm gà xé</button>
-          <button type="button" class="filter-btn" data-filter="luoc" role="tab" aria-selected="false">Cơm gà luộc</button>
-          <button type="button" class="filter-btn" data-filter="chien" role="tab" aria-selected="false">Cơm gà chiên</button>
+        <div class="menu-filters" role="group" aria-label="Lọc danh mục thực đơn">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Tất cả</button>
+          <button type="button" class="filter-btn" data-filter="xe" aria-pressed="false">Cơm gà xé</button>
+          <button type="button" class="filter-btn" data-filter="luoc" aria-pressed="false">Cơm gà luộc</button>
+          <button type="button" class="filter-btn" data-filter="chien" aria-pressed="false">Cơm gà chiên</button>
         </div>
 
         <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
@@ -187,8 +213,8 @@
           </dl>
 
           <div class="contact-actions">
-            <a href="tel:0914115170" class="btn btn-primary">📞 Gọi điện: 0914 115 170</a>
-            <a href="https://zalo.me/0914115170" target="_blank" rel="noopener noreferrer" class="btn btn-zalo">💬 Nhắn Zalo đặt món</a>
+            <a href="tel:0914115170" class="btn btn-primary"><span aria-hidden="true">📞</span> Gọi điện: 0914 115 170</a>
+            <a href="https://zalo.me/0914115170" target="_blank" rel="noopener noreferrer" class="btn btn-zalo"><span aria-hidden="true">💬</span> Nhắn Zalo đặt món</a>
           </div>
         </div>
 
@@ -224,7 +250,7 @@
 
   <!-- Thanh giỏ hàng nổi trên Mobile -->
   <button type="button" class="floating-cart-bar" id="floatingCartBar" hidden>
-    <span>🛒 Giỏ hàng (<strong id="floatingCartCount">0</strong> món)</span>
+    <span><span aria-hidden="true">🛒</span> Giỏ hàng (<strong id="floatingCartCount">0</strong> món)</span>
     <span class="floating-cart-total" id="floatingCartTotal">0đ</span>
   </button>
 
@@ -265,14 +291,14 @@
       </div>
 
       <div class="cart-actions">
-        <button type="button" class="btn btn-primary" id="copyOrderBtn">📋 Copy tin nhắn</button>
+        <button type="button" class="btn btn-primary" id="copyOrderBtn"><span aria-hidden="true">📋</span> Copy tin nhắn</button>
         <a
           href="https://zalo.me/0914115170"
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-zalo"
           id="zaloOrderBtn"
-        >💬 Nhắn Zalo ngay</a>
+        ><span aria-hidden="true">💬</span> Copy &amp; mở Zalo</a>
       </div>
       <button type="button" class="btn-clear-cart" id="clearCartBtn">Xóa tất cả món</button>
     </div>

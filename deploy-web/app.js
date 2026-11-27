@@ -104,7 +104,30 @@ function formatCurrency(amount) {
 function loadCart() {
   try {
     const raw = localStorage.getItem(CART_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+
+    return parsed.reduce((acc, entry) => {
+      if (!entry || typeof entry !== "object") return acc;
+      const dish = MENU_ITEMS.find((m) => m.id === entry.id);
+      const sizeInfo = dish && dish.sizes[entry.sizeKey];
+      const qty = Number(entry.qty);
+      if (!dish || !sizeInfo || !Number.isInteger(qty) || qty <= 0) {
+        return acc;
+      }
+
+      acc.push({
+        key: `${dish.id}__${entry.sizeKey}`,
+        id: dish.id,
+        sizeKey: entry.sizeKey,
+        name: dish.name,
+        sizeLabel: sizeInfo.label,
+        price: sizeInfo.price,
+        qty
+      });
+      return acc;
+    }, []);
   } catch {
     return [];
   }
@@ -112,7 +135,13 @@ function loadCart() {
 
 function saveCart() {
   try {
-    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart));
+    const minimalCart = state.cart.map(({ key, id, sizeKey, qty }) => ({
+      key,
+      id,
+      sizeKey,
+      qty
+    }));
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(minimalCart));
   } catch {
     // Ignore storage quota / private mode issues
   }
@@ -195,6 +224,7 @@ function addToCart(itemId) {
     state.cart.push({
       key: cartKey,
       id: dish.id,
+      sizeKey,
       name: dish.name,
       sizeLabel: sizeInfo.label,
       price: sizeInfo.price,
@@ -315,6 +345,23 @@ async function copyOrderMessage() {
   }
 }
 
+function updateCardSize(cardEl, itemId, sizeKey) {
+  const dish = MENU_ITEMS.find((m) => m.id === itemId);
+  const sizeInfo = dish && dish.sizes[sizeKey];
+  if (!cardEl || !sizeInfo) return;
+
+  state.selectedSize[itemId] = sizeKey;
+
+  cardEl.querySelectorAll(".size-option").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.size === sizeKey);
+  });
+
+  const priceEl = cardEl.querySelector(".dish-price");
+  if (priceEl) {
+    priceEl.textContent = formatCurrency(sizeInfo.price);
+  }
+}
+
 // Event Listeners
 filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -322,7 +369,7 @@ filterButtons.forEach((btn) => {
     filterButtons.forEach((b) => {
       const isActive = b === btn;
       b.classList.toggle("active", isActive);
-      b.setAttribute("aria-selected", String(isActive));
+      b.setAttribute("aria-pressed", String(isActive));
     });
     renderMenu();
   });
@@ -334,8 +381,8 @@ menuGrid.addEventListener("click", (e) => {
 
   const { action, id, size } = target.dataset;
   if (action === "select-size" && id && size) {
-    state.selectedSize[id] = size;
-    renderMenu();
+    const cardEl = target.closest(".dish-card");
+    updateCardSize(cardEl, id, size);
   } else if (action === "add-to-cart" && id) {
     addToCart(id);
   }
@@ -358,8 +405,10 @@ floatingCartBar.addEventListener("click", openCart);
 closeCartBtn.addEventListener("click", closeCart);
 cartBackdrop.addEventListener("click", closeCart);
 copyOrderBtn.addEventListener("click", copyOrderMessage);
-zaloOrderBtn.addEventListener("click", () => {
-  copyOrderMessage();
+zaloOrderBtn.addEventListener("click", async (e) => {
+  e.preventDefault();
+  await copyOrderMessage();
+  window.open(zaloOrderBtn.href, "_blank", "noopener,noreferrer");
 });
 clearCartBtn.addEventListener("click", () => {
   state.cart = [];
